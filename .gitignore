@@ -14,11 +14,13 @@ data/*
 !data/beads/
 !data/neun_cells_left/
 !data/neun_cells_right/
+!data/rattail/
 !data/worm_slice_upper/
 !data/worm_slice_lower/
 data/*/*
 !data/*/lf.tiff
 !data/*/settings.json
+!data/rattail/README.md
 !data/demo/lf_clean.tiff
 !data/demo/wf_true.txt
 !data/demo/noise.json

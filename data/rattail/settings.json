@@ -1,0 +1,29 @@
+{
+  "name": "Rat-tail section (Fig. 4d)",
+  "ground_truth": "gt.tiff",
+  "optics": {
+    "Nnum": 15,
+    "M": 20.0,
+    "n": 1.406,
+    "NA": 1.05,
+    "MLPitch_um": 56.4,
+    "Fml_um": 536.4,
+    "wavelength_nm": 525.0,
+    "dz_um": 1.0,
+    "frequency_base_size": 375
+  },
+  "context_size": 405,
+  "volume_size": 2025,
+  "fft_size": 2304,
+  "psf_size": 225,
+  "depth_count": 101,
+  "fine_pitch_um": 0.188,
+  "core_start": 0,
+  "core_size": 2025,
+  "roi_yx": [0, 0],
+  "lf_error_rows": [0, 405],
+  "display_depth_slice": [0, 101],
+  "shutter_width_um": 16.92,
+  "shutter_rows": 90,
+  "initial_illumination_width_um": 16.92
+}

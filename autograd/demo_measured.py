@@ -20,7 +20,7 @@ from lfpsf_torch_shift_blur_batched import PsfGenerator5D
 
 # 1. Settings. Change SAMPLE to select a measured region.
 SAMPLE = 'beads'
-# beads, neun_cells_left, neun_cells_right, worm_slice_upper, worm_slice_lower
+# beads, neun_cells_left, neun_cells_right, worm_slice_upper, worm_slice_lower, rattail
 ROOT = Path(__file__).resolve().parents[1]
 DEVICE = 'cuda:0'
 STEPS, VIEWS_PER_STEP, DEPTH_CHUNK = 2400, 3, 8
@@ -44,6 +44,8 @@ class Projection:
         self.cfg = settings
         o = settings['optics']
         self.n, self.side = settings['volume_size'], settings['psf_size']
+        # Pad the FFT for full-field data to prevent wraparound at the edges.
+        self.fft_n = settings.get('fft_size', self.n)
         self.scan = o['Nnum']
         self.views = [(v//15-7+self.scan//2)*self.scan+v%15-7+self.scan//2 for v in AIR_VIEWS]
         self.depths = (torch.arange(settings['depth_count'], device=device,
@@ -75,13 +77,13 @@ class Projection:
             self.ramp_x = torch.exp(2j*torch.pi*self.shifts[...,1,None]*fx)
             self.axis = torch.arange(self.side,device=device,dtype=torch.float32)-self.side//2
             self.sy,self.sx = self.axis.long()%h,self.axis.long()%w
-            iy = torch.arange(self.n,device=device,dtype=torch.float64)
-            ix = torch.arange(self.n//2+1,device=device,dtype=torch.float64)
+            iy = torch.arange(self.fft_n,device=device,dtype=torch.float64)
+            ix = torch.arange(self.fft_n//2+1,device=device,dtype=torch.float64)
             shift = self.shifts-self.side//2
-            self.otf_y = torch.exp(-2j*torch.pi/self.n*
-                (shift[...,0,None]*iy).remainder(self.n)).to(self.aperture.dtype)
-            self.otf_x = torch.exp(-2j*torch.pi/self.n*
-                (shift[...,1,None]*ix).remainder(self.n)).to(self.aperture.dtype)
+            self.otf_y = torch.exp(-2j*torch.pi/self.fft_n*
+                (shift[...,0,None]*iy).remainder(self.fft_n)).to(self.aperture.dtype)
+            self.otf_x = torch.exp(-2j*torch.pi/self.fft_n*
+                (shift[...,1,None]*ix).remainder(self.fft_n)).to(self.aperture.dtype)
             q = torch.arange(settings['context_size'],device=device,dtype=torch.float32)*self.scan/3
             yy,xx = torch.meshgrid((2*q+1)/self.n-1,(2*q+1)/self.n-1,indexing='ij')
             self.grid = torch.stack([xx,yy],-1)[None]
@@ -108,11 +110,11 @@ class Projection:
         return ordinary*gate
 
     def otf(self,field,slit,view,first,last):
-        return torch.fft.rfft2(self.psf(field,slit,view,first,last),s=(self.n,self.n))*\
+        return torch.fft.rfft2(self.psf(field,slit,view,first,last),s=(self.fft_n,self.fft_n))*\
             self.otf_y[view,first:last,:,None]*self.otf_x[view,first:last,None,:]
 
     def finish(self,spectrum):
-        image = torch.fft.irfft2(spectrum,s=(self.n,self.n))
+        image = torch.fft.irfft2(spectrum,s=(self.fft_n,self.fft_n))[:self.n,:self.n]
         return F.grid_sample(image[None,None],self.grid,mode='bilinear',
             padding_mode='border',align_corners=False)[0,0]
 
@@ -134,7 +136,7 @@ class ProjectionCache:
         self.records = []
         first = 0
         for part in volume.split(DEPTH_CHUNK):
-            spectrum = torch.fft.rfft2(part,s=(model.n,model.n))
+            spectrum = torch.fft.rfft2(part,s=(model.fft_n,model.fft_n))
             leaf = spectrum.detach().requires_grad_(spectrum.requires_grad)
             last = first+len(part)
             self.records.append((first,last,spectrum,leaf))

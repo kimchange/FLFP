@@ -1,4 +1,4 @@
-"""Joint bead reconstruction and wavefront estimation for paper Fig. 3(a-e).
+"""Joint bead reconstruction and wavefront estimation for paper Fig. 3(a-f).
 
 Run: python autograd/demo_wavefront.py
 Edit the settings below to use your own data. Raw light-field observations must
@@ -33,7 +33,7 @@ BIAS, READ_VARIANCE = 105., 9.             # Known sensor bias and read variance
 INTENSITY_SCALE = 0.5829866912756507         # Output unit conversion only.
 # Set INTENSITY_SCALE=1 for photon units when the exposure scale is unknown.
 STEPS, VIEWS_PER_STEP, DEPTH_CHUNK = 2400, 3, 8
-RELAXATION, LR_WAVEFRONT, REGULARIZATION = .2, .003, .1
+RELAXATION, LR_WAVEFRONT, REGULARIZATION = .2, .003, .3
 BLUR_SIGMAS, BLUR_STAGE_STEPS = (4, 2, 1, 0), 400
 INITIAL_UNIFORM_FRACTION, WAVEFRONT_LIMIT, SEED = .5, 4., 0
 FIXED_MODES = [0, 1, 2, 4]                 # Axial propagation, tip, tilt, defocus.

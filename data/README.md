@@ -18,7 +18,7 @@ Keep the sensor bias and negative values after bias subtraction when loading dat
 The reference wavefront and clean light field are used only for evaluation after
 optimization.
 
-## Measured samples
+## Samples
 
 Set `SAMPLE` in `autograd/demo_measured.py`. Each folder contains `lf.tiff`
 (`[view, y, x]`) and `settings.json`. The observations include the surrounding
@@ -26,9 +26,10 @@ pixels needed for reconstruction; outputs contain the central region.
 
 | Sample | Folder / `SAMPLE` | Figure | Objective | LF shape |
 | --- | --- | --- | --- | --- |
-| Beads | `beads` | 5a | Air | 81 x 357 x 357 |
-| NeuN cells, left region | `neun_cells_left` | 5c | Oil | 81 x 375 x 375 |
-| NeuN cells, right region | `neun_cells_right` | 5d | Oil | 81 x 375 x 375 |
-| Worm slice, upper region | `worm_slice_upper` | 6d | Water | 81 x 339 x 339 |
-| Worm slice, lower region | `worm_slice_lower` | 6e | Water | 81 x 339 x 339 |
+| Beads | `beads` | 4a,b | Air | 81 x 357 x 357 |
+| NeuN cells, left region | `neun_cells_left` | 4c | Oil | 81 x 375 x 375 |
+| NeuN cells, right region | `neun_cells_right` | — | Oil | 81 x 375 x 375 |
+| Rat-tail section | `rattail` | 4d | Oil | 81 x 405 x 405 |
+| Worm slice, upper region | `worm_slice_upper` | 5d | Water | 81 x 339 x 339 |
+| Worm slice, lower region | `worm_slice_lower` | 5e | Water | 81 x 339 x 339 |
 

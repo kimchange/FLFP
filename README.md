@@ -29,9 +29,9 @@ Both demos save `volume.tiff`, `reprojected_lf.tiff`, `pupil_phase_waves.tiff`,
 optical coefficients, and error metrics. The synthetic pupil intensity is fixed.
 
 For the bead demo, a full run reproduces wavefront RMS error of
-approximately **0.013328 waves** and clean light-field
-relative L2 error of **7.79218%**. Validated with the pinned dependencies on an
-RTX 3090: about 6.3 minutes for the full run. Small floating-point differences
+approximately **0.013717 waves** and clean light-field
+relative L2 error of **8.59546%**. Validated with the pinned dependencies on an
+RTX 3090: about 6.2 minutes for the full run. Small floating-point differences
 may occur across environments.
 
 ## Files
