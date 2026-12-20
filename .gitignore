@@ -21,6 +21,7 @@ data/*/*
 !data/*/lf.tiff
 !data/*/settings.json
 !data/rattail/README.md
+!data/rattail/generate_lf.py
 !data/demo/lf_clean.tiff
 !data/demo/wf_true.txt
 !data/demo/noise.json
