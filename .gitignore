@@ -17,6 +17,7 @@ data/*
 !data/rattail/
 !data/worm_slice_upper/
 !data/worm_slice_lower/
+!data/worm_slice_whole/
 data/*/*
 !data/*/lf.tiff
 !data/*/settings.json
@@ -25,3 +26,4 @@ data/*/*
 !data/demo/lf_clean.tiff
 !data/demo/wf_true.txt
 !data/demo/noise.json
+!data/worm_slice_whole/README.md
